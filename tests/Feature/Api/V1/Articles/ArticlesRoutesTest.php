@@ -28,10 +28,7 @@ class ArticlesRoutesTest extends TestCase
             'password' => Hash::make('password123')
         ]));
     }
-    /**
-     * A basic feature test example.
-     */
-
+    
     public function test_that_index_return_articles(): void
     {
         // call the Endpoint
@@ -123,7 +120,7 @@ class ArticlesRoutesTest extends TestCase
             'Authorization' => 'Bearer ' . $this->token
         ]);
 
-        $response->assertNoContent();
+        $response->assertStatus(200);
         $this->assertSoftDeleted($article);
     }
 

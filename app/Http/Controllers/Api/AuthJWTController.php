@@ -10,7 +10,6 @@ use App\Traits\ApiResponses;
 use App\Traits\Helper;
 use App\Traits\LogError;
 use Exception;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 
 class AuthJWTController extends Controller
@@ -45,7 +44,7 @@ class AuthJWTController extends Controller
             return self::successLogout();
         } catch (Exception $err) {
             self::theLog('logout', 'AuthJWTController', $err);
-            return self::successLogout(); // even if has some error log the admin
+            return self::successLogout(); // even if has some error logout the admin
         }
     }
 

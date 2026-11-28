@@ -52,7 +52,7 @@ trait ApiResponses
         return response()->json([
             'status' => true,
             'message' => ApiMessages::DELETE->success(),
-        ], 204);
+        ], 200);
     }
 
     public static function failedRead(): JsonResponse

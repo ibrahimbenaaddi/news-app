@@ -20,7 +20,7 @@ class CheckTokenJWT
             if(!$request->hasCookie('refreshToken')){
                 return response()->json(['message' => 'Unauthenticated !!'],401);
             }
-                auth('api')->setToken($request->cookie('refreshToken'))->authenticate();
+            auth('api')->setToken($request->cookie('refreshToken'))->authenticate();
             } catch (Exception){
                 return response()->json(['message' => 'Unauthenticated !!'],401);
         }

@@ -51,7 +51,7 @@ class AuthTest extends TestCase
         $token = auth('api')->login($this->admin);
 
         $response = $this->postJson('/api/v1/jwt/admin/logout', [], [
-            'Authorization' => 'Bearer gg' . $token,
+            'Authorization' => 'Bearer ' . $token,
         ]);
 
         $response->assertStatus(200);

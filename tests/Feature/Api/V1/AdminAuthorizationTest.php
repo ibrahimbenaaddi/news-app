@@ -100,9 +100,9 @@ class AdminAuthorizationTest extends TestCase
 
         $article = $response->json('data');
         $this->assertDatabaseHas('articles', [
-            'articleID' => $article->articleID,
+            'articleID' => $article['id'],
             'title' => $payload['title'],
-            'category' => $article->category,
+            'category' => $article['category'],
         ]);
     }
 

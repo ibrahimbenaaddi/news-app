@@ -37,7 +37,7 @@ class ArticleCreateValidationsTest extends TestCase
     }
 
     // title
-    public function test_that_title_validated(): void
+    public function test_that_payload_is_validated(): void
     {
         $response = $this->postJson('/api/v1/jwt/admin/articles', $this->payload, [
             'Authorization' => 'Bearer ' . $this->token,
@@ -77,14 +77,6 @@ class ArticleCreateValidationsTest extends TestCase
     }
 
     // body
-    public function test_that_body_validated(): void
-    {
-        $response = $this->postJson('/api/v1/jwt/admin/articles', $this->payload, [
-            'Authorization' => 'Bearer ' . $this->token,
-        ]);
-        $response->assertStatus(201);
-    }
-
     public function test_that_body_missing(): void
     {
         $filtered = Arr::except($this->payload, 'body');
@@ -107,14 +99,6 @@ class ArticleCreateValidationsTest extends TestCase
     }
 
     // category
-    public function test_that_category_validated(): void
-    {
-        $response = $this->postJson('/api/v1/jwt/admin/articles', $this->payload, [
-            'Authorization' => 'Bearer ' . $this->token,
-        ]);
-        $response->assertStatus(201);
-    }
-
     public function test_that_category_missing(): void
     {
         $filtered = Arr::except($this->payload, 'category');

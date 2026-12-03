@@ -33,6 +33,7 @@ It features a clean public homepage that displays all published blogs and news a
     - AuthSystem
         - SessionID(blade)
         - JWT-Token And Sanctum (Reactjs)
+    - PHPUnit Testing
 - FrontEnd
     - Blade Templates
     - [ReactJS](#reactjs)
@@ -144,7 +145,7 @@ If you are developing a production application, we recommend using TypeScript wi
 ### 1. Clone the Repository
 
 ``` bash
-git clone https://github.com/ibrahimbenaaddi/new-app.git
+git clone https://github.com/ibrahimbenaaddi/news-app.git
 cd your-project
 ```
 
@@ -226,6 +227,15 @@ http://localhost:8000
 ```
 
 ---
+
+### 8. Testing Your Application
+
+1. First, create a separate database for testing.
+2. Next, update the `phpunit.xml` file to use the testing database you created.
+3. Run your tests using the following command:
+
+   ```bash
+   php artisan test
 
 ## 📄 License
 
